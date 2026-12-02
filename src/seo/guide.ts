@@ -12,6 +12,8 @@ import { GAME_SEO, SITE, SITE_NAME, gamePath, stationPath, type Route } from './
 
 interface SongInfo {
   talk?: boolean;
+  /** An On Demand podcast (GTA VI): talk, but not a radio station. */
+  podcast?: boolean;
   source?: 'wiki' | 'confirmed' | 'checked';
   songs: string[];
 }
@@ -38,7 +40,7 @@ const SETTING: Record<GameId, string> = {
 const NOTE: Partial<Record<GameId, string>> = {
   iv: 'Includes the stations and songs added in Episodes from Liberty City.',
   v: 'Includes the stations added in GTA Online updates.',
-  vi: 'Includes the two talk stations, WKTT and The Wipe, and The Vault Radio, which is unlocked in The Vault nightclub.',
+  vi: 'Includes the two talk stations, WKTT and The Wipe, The Vault Radio, which is unlocked in The Vault nightclub, the unlockable mixtape The Sniper of La Perle, and the On Demand podcasts.',
   london: 'GTA London 1961 uses the same stations as GTA London 1969.',
 };
 
@@ -71,9 +73,20 @@ export const HOSTS: Record<string, string> = {
   'vi/the-vault-radio': 'DJ Pretzel',
   'vi/wktt': 'The Richard Bastion Show (Jason Sudeikis as Richard Bastion) and Hit the Bricks (Stavros Emmanuel Halkias as Dominic "The Brick" Brizzolato)',
   'vi/the-wipe': 'Ask Dr. Nita (Anitta as Dr. Nita), El Otro Lado (John Leguizamo as Enrique "El Enigma" Romero) and She Got Assets (Janelle James as Tish)',
+  // The Sniper of La Perle and the On Demand podcasts: Rockstar's credits (rockstargames.com/VI/credits).
+  'vi/the-sniper-of-la-perle': 'Kodak Black, presented by Michaël Brun',
+  'vi/drunk-kings': 'DJ EFN, DJ Stevie J, Wax and N.O.R.E. as themselves',
+  'vi/final-act': 'Renée Felice Smith as Reagan Carter',
+  'vi/fuck-marry-murder': 'Chloe Fineman as Amber and Sarah Sherman as Sienna',
+  'vi/the-safe-trap': 'Freddie Gibbs as Freddie and The Alchemist, with Shaundrea Tijera DeWitt as Reena and Poondaga as Donny DuLo',
+  'vi/vice-city-true-stories': 'Billy Corben as the narrator and Bradley Walker as the interviewer',
 };
 /** The hosts credited for a station, keyed by game and station, so a same-named station in another game gets none. */
 export const hostsOf = (g: GameId, s: string): string | undefined => HOSTS[`${g}/${s}`];
+/** One extra line for a station whose recording needs explaining, keyed by game and station. */
+const NOTES: Record<string, string> = {
+  'iv/vladivostok-fm': 'It plays both the original 2008 playlist and the songs added in the 2018 update.',
+};
 const esc = (s: string): string => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const gameOf = (id: GameId): Game => games.find((g) => g.id === id)!;
 const label = (g: GameId): string => GAME_SEO[g].label;
@@ -82,7 +95,7 @@ const list = (names: string[], max: number): string => (names.length > max ? `${
 const cut = (s: string, n: number): string => (s.length <= n ? s : `${s.slice(0, s.lastIndexOf(' ', n - 1))}…`);
 const kind = (g: Game, s: Station): string => {
   const info = songsOf(g.id, s.id);
-  if (info.talk) return 'talk station';
+  if (info.talk) return info.podcast ? 'podcast' : 'talk station';
   return info.songs.length ? `${info.songs.length} songs` : 'music station';
 };
 
@@ -209,11 +222,13 @@ function stationPage(g: Game, s: Station): Page {
     const i = x.indexOf(' \u2014 ');
     return i < 0 ? ['', x] : [x.slice(0, i), x.slice(i + 3)];
   };
-  const titles = info.talk
+  const titles = info.podcast
+    ? [`${s.name} (${L}): Listen to the Podcast Online`, `${s.name} (${L}) Podcast`]
+    : info.talk
     ? [`${s.name} (${L}): Listen to the Talk Station Online`, `${s.name} (${L}): Talk Radio, Listen Online`, `${s.name} (${L}) Talk Radio`]
     : [`${s.name} (${L}): Listen Live${songs.length ? ' + Tracklist' : ' Online Free'}`, `${s.name} (${L}): Listen Live`, `${s.name} (${L})`];
   const title = titles.find((t) => t.length <= 60) ?? titles[titles.length - 1];
-  const what = info.talk ? 'the full talk station, with its shows and ads, live like in the game' : 'the full station recording, live like in the game';
+  const what = info.podcast ? 'its episodes, back to back, live like in the game' : info.talk ? 'the full talk station, with its shows and ads, live like in the game' : 'the full station recording, live like in the game';
   const description = cut(`Listen to ${s.name} from ${L} online, free: ${what}.${songs.length ? ` Tracklist: ${songs.slice(0, 4).map((x) => split(x).join(' – ').replace(/^ – /, '')).join(', ')}…` : ''}`, 160);
   const source =
     info.source === 'wiki'
@@ -224,7 +239,7 @@ function stationPage(g: Game, s: Station): Page {
   const hosts = hostsOf(g.id, s.id);
   const siblings = g.stations.filter((x) => x.id !== s.id);
   const guide =
-    `<p>${esc(s.name)} is ${info.talk ? 'a talk radio station' : 'a radio station'} in ${esc(g.title)} (${g.year}).${hosts ? ` ${info.talk ? 'Shows' : 'Hosted by'}: ${esc(hosts)}.` : ''}</p>` +
+    `<p>${esc(s.name)} is ${info.podcast ? 'a podcast' : info.talk ? 'a talk radio station' : 'a radio station'} in ${esc(g.title)} (${g.year}).${hosts ? ` ${info.podcast ? 'Cast' : info.talk ? 'Shows' : 'Hosted by'}: ${esc(hosts)}.` : ''}${NOTES[`${g.id}/${s.id}`] ? ` ${esc(NOTES[`${g.id}/${s.id}`])}` : ''}</p>` +
     (songs.length
       ? `<h2>${esc(s.name)} tracklist</h2><p class="guide-source">${source}</p><ol class="guide-songs">${songs
           .map((x) => {

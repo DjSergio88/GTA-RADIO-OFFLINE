@@ -155,7 +155,7 @@
         {"id": "if99", "name": "IF99 International Funk", "file": "audio/gta-iv/if99.m4a", "duration": 3412},
         {"id": "tuff-gong-radio", "name": "Tuff Gong Radio", "file": "audio/gta-iv/tuff-gong-radio.m4a", "duration": 2828, "skip": [[2374,2828]]},
         {"id": "fusion-fm", "name": "Fusion FM", "file": "audio/gta-iv/fusion-fm.m4a", "duration": 2709},
-        {"id": "vladivostok-fm", "name": "Vladivostok FM", "file": "audio/gta-iv/vladivostok-fm.m4a", "duration": 9880},
+        {"id": "vladivostok-fm", "name": "Vladivostok FM", "file": "audio/gta-iv/vladivostok-fm.m4a", "duration": 9880, "skip": [[8459,9880]]},
         {"id": "plr", "name": "Public Liberty Radio", "file": "audio/gta-iv/plr.m4a", "duration": 3043},
         {"id": "integrity-2-0", "name": "Integrity 2.0", "file": "audio/gta-iv/integrity-2-0.m4a", "duration": 3290},
         {"id": "vice-city-fm", "name": "Vice City FM", "file": "audio/gta-iv/vice-city-fm.m4a", "duration": 8655, "skip": [[6618,8655]]},
@@ -240,7 +240,13 @@
         {"id": "symphony-fm", "name": "Symphony FM", "file": "audio/gta-vi/symphony-fm.m4a", "duration": 8230},
         {"id": "the-vault-radio", "name": "The Vault Radio", "file": "audio/gta-vi/the-vault-radio.m4a", "duration": 5015},
         {"id": "wktt", "name": "WKTT", "file": "audio/gta-vi/wktt.m4a", "duration": 6306},
-        {"id": "the-wipe", "name": "The Wipe", "file": "audio/gta-vi/the-wipe.m4a", "duration": 12019}
+        {"id": "the-wipe", "name": "The Wipe", "file": "audio/gta-vi/the-wipe.m4a", "duration": 12019},
+        {"id": "the-sniper-of-la-perle", "name": "The Sniper of La Perle", "file": "audio/gta-vi/the-sniper-of-la-perle.m4a", "duration": 2387},
+        {"id": "drunk-kings", "name": "Drunk Kings", "file": "audio/gta-vi/drunk-kings.m4a", "duration": 2414},
+        {"id": "final-act", "name": "Final Act", "file": "audio/gta-vi/final-act.m4a", "duration": 3063},
+        {"id": "fuck-marry-murder", "name": "Fuck, Marry, Murder", "file": "audio/gta-vi/fuck-marry-murder.m4a", "duration": 3947},
+        {"id": "the-safe-trap", "name": "The Safe Trap", "file": "audio/gta-vi/the-safe-trap.m4a", "duration": 2116},
+        {"id": "vice-city-true-stories", "name": "Vice City True Stories", "file": "audio/gta-vi/vice-city-true-stories.m4a", "duration": 1465}
       ]
     }
   ]

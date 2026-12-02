@@ -194,7 +194,7 @@ export const games: Game[] = [
       { id: 'if99', name: 'IF99 International Funk', duration: 3412 },
       { id: 'tuff-gong-radio', name: 'Tuff Gong Radio', duration: 2828, skip: [[2374, 2828]] },
       { id: 'fusion-fm', name: 'Fusion FM', duration: 2709 },
-      { id: 'vladivostok-fm', name: 'Vladivostok FM', duration: 9880 },
+      { id: 'vladivostok-fm', name: 'Vladivostok FM', duration: 9880, skip: [[8459, 9880]] },
       { id: 'plr', name: 'Public Liberty Radio', duration: 3043 },
       { id: 'integrity-2-0', name: 'Integrity 2.0', duration: 3290 },
       { id: 'vice-city-fm', name: 'Vice City FM', duration: 8655, skip: [[6618, 8655]] },
@@ -284,6 +284,13 @@ export const games: Game[] = [
       { id: 'the-vault-radio', name: 'The Vault Radio', duration: 5015 },
       { id: 'wktt', name: 'WKTT', duration: 6306 },
       { id: 'the-wipe', name: 'The Wipe', duration: 12019 },
+      // The hidden Haitian mixtape, then the five On Demand podcasts (every episode, back to back).
+      { id: 'the-sniper-of-la-perle', name: 'The Sniper of La Perle', duration: 2387 },
+      { id: 'drunk-kings', name: 'Drunk Kings', duration: 2414 },
+      { id: 'final-act', name: 'Final Act', duration: 3063 },
+      { id: 'fuck-marry-murder', name: 'Fuck, Marry, Murder', duration: 3947 },
+      { id: 'the-safe-trap', name: 'The Safe Trap', duration: 2116 },
+      { id: 'vice-city-true-stories', name: 'Vice City True Stories', duration: 1465 },
     ],
   },
 ];

@@ -12,7 +12,7 @@ describe('station hosts', () => {
       expect(game).toBe('vi');
       expect(vi.stations.some((s) => s.id === station), key).toBe(true);
       const { guide } = pageFor({ game: 'vi', station });
-      expect(guide, key).toMatch(/(Hosted by|Shows): /);
+      expect(guide, key).toMatch(/(Hosted by|Shows|Cast): /);
       expect(guide, key).toContain(esc(HOSTS[key]));
     }
   });
@@ -25,7 +25,7 @@ describe('station hosts', () => {
         if (HOSTS[`vi/${s.id}`]) shared.push(`${g.id}/${s.id}`);
         expect(hostsOf(g.id, s.id), `${g.id}/${s.id}`).toBeUndefined();
         const { guide } = pageFor({ game: g.id, station: s.id });
-        expect(guide, `${g.id}/${s.id}`).not.toMatch(/Hosted by|Shows: /);
+        expect(guide, `${g.id}/${s.id}`).not.toMatch(/Hosted by|Shows: |Cast: /);
       }
     }
     // The ids GTA VI shares with older games (flash-fm, v-rock, wktt, worldwide-fm...) are covered.

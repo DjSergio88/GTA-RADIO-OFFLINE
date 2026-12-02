@@ -67,7 +67,7 @@ static hosts cap the size of a single file; if yours does, serve the audio from 
 ## Where to put the audio files
 
 Put the audio folder in `public/`, so the files end up in `public/audio/<game folder>/<station id>.m4a`.
-If you have the files as a zip, extract it so that `public/audio/` directly contains the game folders
+Make sure `public/audio/` directly contains the game folders
 (`gta-1/`, `gta-vc/`, ...), not another `audio/` folder inside it.
 
 The path of every file comes from `src/data/stations.json`, and nowhere else: each station has a
@@ -242,8 +242,11 @@ public/audio/
     ├── circoloco-records-radio.m4a
     ├── cocoteo-fm.m4a
     ├── dirty-south-classics.m4a
+    ├── drunk-kings.m4a
     ├── emotion-98-3.m4a
+    ├── final-act.m4a
     ├── flash-fm.m4a
+    ├── fuck-marry-murder.m4a
     ├── gloriana-blues-radio.m4a
     ├── honey-fm.m4a
     ├── kaleidoscope-fm.m4a
@@ -253,15 +256,18 @@ public/audio/
     ├── stockyard-fm.m4a
     ├── symphony-fm.m4a
     ├── the-chamber-106-6.m4a
+    ├── the-safe-trap.m4a
+    ├── the-sniper-of-la-perle.m4a
     ├── the-vault-radio.m4a
     ├── the-wipe.m4a
     ├── v-rock.m4a
     ├── vcrr.m4a
     ├── vice-city-fm.m4a
+    ├── vice-city-true-stories.m4a
     ├── wktt.m4a
     └── worldwide-fm.m4a
 
-12 folders, 159 files
+12 folders, 165 files
 ```
 
 </details>

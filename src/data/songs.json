@@ -1357,9 +1357,30 @@
  "iv/vladivostok-fm": {
   "source": "wiki",
   "songs": [
-   "Ruslana — Wild Dances (Ukranian FM Version)",
+   "Kino — Группа крови",
+   "Marakesh — Ждать",
+   "Zveri — Квартира",
+   "Seryoga — Король ринга",
+   "Seryoga — Liberty City: The Invasion",
+   "Splean — Линия жизни",
+   "Basta — Мама",
+   "Leningrad — Никого не жалко",
+   "Ranetki Girls — О тебе",
+   "Dolphin — РЭП",
+   "Glukoza — Швайне",
+   "Ruslana — Wild Dances (Ukrainian FM Version)",
+   "Oleg Kvasha — Зеленоглазое такси (Club Remix)",
    "Seryoga — Mon Ami (ft. Max Lorens)",
    "Riffmaster — Riffmaster Tony",
+   "Aleksey Bolshoy — Я ненавижу караоке",
+   "Seryoga — Добавь скорость",
+   "Seryoga — Чики",
+   "Delice — Горячее Лето",
+   "Zhenya Fokin — Ночью",
+   "Kievelektro — Гуляй, Славяне! (ft. Alyona Vinnitskaya)",
+   "Riffmaster — Бегу (Rancho Song)",
+   "Ayvengo — Underground",
+   "Ayvengo — Репрезенты",
    "David Morales feat. Lea-Lorien — How Would U Feel",
    "Steve Mac — Lovin' You More (Freemasons Vocal Club Mix)",
    "Sucker DJs — Salvation (eSQUIRE Mix)",
@@ -1374,30 +1395,7 @@
    "Booty Luv — Boogie 2Nite (Seamus Haji Big Love Mix)",
    "Hook N Sling — The Best Thing",
    "Eric Prydz — Pjanoo (Original Club Mix)",
-   "David Guetta feat. Kelly Rowland — When Love Takes Over",
-   "Kino — Группа крови",
-   "Marakesh — Ждать",
-   "Zveri — Квартира",
-   "Seryoga — Король ринга",
-   "Seryoga — Liberty City: The Invasion",
-   "Splean — Линия жизни",
-   "Basta — Мама",
-   "Leningrad — Никого не жалко",
-   "Ranetki Girls — О тебе",
-   "Dolphin — РЭП",
-   "Glukoza — Швайне",
-   "Ruslana — Wild Dances (Ukrainian FM Version)",
-   "Oleg Kvasha — Зеленоглазое такси (Club Remix)",
-   "Aleksey Bolshoy — Я ненавижу караоке",
-   "Seryoga — Добавь скорость",
-   "Seryoga — Чики",
-   "Delice — Горячее Лето",
-   "Zhenya Fokin — Ночью",
-   "Kievelektro — Гуляй, Славяне! (ft. Alyona Vinnitskaya)",
-   "Riffmaster — Бегу (Rancho Song)",
-   "Ayvengo — Underground",
-   "Ayvengo — Репрезенты",
-   "Michael Gray — The Weekend (Extended Vocal Mix)"
+   "David Guetta feat. Kelly Rowland — When Love Takes Over"
   ]
  },
  "iv/plr": {
@@ -3582,6 +3580,58 @@
  },
  "vi/the-wipe": {
   "talk": true,
+  "songs": []
+ },
+ "vi/the-sniper-of-la-perle": {
+  "source": "wiki",
+  "songs": [
+   "5Lan featuring TonyMix — Kanpe devan'm",
+   "Alan Cavé — Chokola",
+   "Barikad Crew — Ou Paka Gangster",
+   "Billy Blue — Fresh From Head To Toe",
+   "Black Dada — Imma Zoe",
+   "Carimi — Are You Ready",
+   "DJ Platinum D — Ou Pa Ka Fè Sa",
+   "Djakout — La Familia",
+   "Emeline Michel — Flanm",
+   "John Wicks feat. Kodak Black — Haiti",
+   "King Posse — Koul Non",
+   "Kodak Black — 300 Blackout",
+   "Kodak Black — Haitian Scarface",
+   "Michaël Brun with J Balvin, SAINt JHN, Charly Black & J Perry — Jessica",
+   "Naïka — 6:45",
+   "R Dydy — Magic Gouyad #6",
+   "Roody Roodboy — Tranble",
+   "Top Adlerman — Ville",
+   "T-Vice — Tu Me Touches",
+   "Wyclef Jean feat. Ms. Lauryn Hill, Celia Cruz & Jeni Fujita — Guantanamera",
+   "Zenglen — Child Support",
+   "Kodak Black & Michaël Brun — Tèt Kale Bobis"
+  ]
+ },
+ "vi/drunk-kings": {
+  "talk": true,
+  "podcast": true,
+  "songs": []
+ },
+ "vi/final-act": {
+  "talk": true,
+  "podcast": true,
+  "songs": []
+ },
+ "vi/fuck-marry-murder": {
+  "talk": true,
+  "podcast": true,
+  "songs": []
+ },
+ "vi/the-safe-trap": {
+  "talk": true,
+  "podcast": true,
+  "songs": []
+ },
+ "vi/vice-city-true-stories": {
+  "talk": true,
+  "podcast": true,
   "songs": []
  }
 }
