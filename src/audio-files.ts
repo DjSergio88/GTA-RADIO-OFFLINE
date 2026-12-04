@@ -3,7 +3,7 @@
  * written down: change a path or the file format (.m4a, .mp3, ...) there and nowhere else.
  */
 import data from './data/stations.json';
-import { DEFAULT_AUDIO_BASE, audioUrl } from './audio-math';
+import { audioUrl } from './audio-math';
 
 export interface StationFile {
   id: string;
@@ -28,7 +28,7 @@ export const audioData = data as { games: GameFiles[] };
  * Where audio files are served from: VITE_AUDIO_BASE_URL (set at build time, e.g. in .env.local),
  * else /audio/, which Vite serves from public/audio/. A trailing slash is optional.
  */
-export const AUDIO_BASE = (import.meta.env.VITE_AUDIO_BASE_URL as string | undefined)?.trim() || DEFAULT_AUDIO_BASE;
+export const AUDIO_BASE = (import.meta.env.VITE_AUDIO_BASE_URL as string | undefined)?.trim() || `${import.meta.env.BASE_URL}audio/`;
 
 /** The URL of a station's file, or null when stations.json does not list the station. */
 export function stationFileUrl(game: string, station: string): string | null {
