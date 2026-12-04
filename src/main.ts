@@ -836,3 +836,13 @@ document.addEventListener('pointerdown', (e) => {
 });
 
 renderNow();
+
+
+// Cache the app shell for repeat visits and offline navigation. Audio is intentionally excluded.
+if ('serviceWorker' in navigator && import.meta.env.PROD) {
+  window.addEventListener('load', () => {
+    void navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`, { scope: import.meta.env.BASE_URL }).catch(() => {
+      // The player remains usable online if service workers are unavailable.
+    });
+  });
+}
