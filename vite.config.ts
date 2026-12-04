@@ -63,7 +63,7 @@ const notFound = (pages: Page[]): string => {
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="robots" content="noindex" />
 <title>Page not found · ${SITE_NAME}</title>
-<link rel="icon" href="/favicon.ico" sizes="48x48" />
+<link rel="icon" href="/GTA-RADIO-OFFLINE/favicon.ico" sizes="48x48" />
 <style>
   html { background: #000; color: #f2f2f2; font: 16px/1.6 ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; }
   body { max-width: 560px; margin: 12vh auto; padding: 0 24px; }
@@ -76,8 +76,8 @@ const notFound = (pages: Page[]): string => {
 </head>
 <body>
 <h1>Page not found</h1>
-<p>This page doesn't exist. Pick a game instead, or go to <a href="/">all GTA radio stations</a>.</p>
-<ul>${games.map((p) => `<li><a href="${p.path}">${esc(p.h1)}</a></li>`).join('')}</ul>
+<p>This page doesn't exist. Pick a game instead, or go to <a href="/GTA-RADIO-OFFLINE/">all GTA radio stations</a>.</p>
+<ul>${games.map((p) => `<li><a href="/GTA-RADIO-OFFLINE${p.path}">${esc(p.h1)}</a></li>`).join('')}</ul>
 </body>
 </html>
 `;
@@ -138,4 +138,4 @@ const audioNotFound = (): Plugin => ({
   },
 });
 
-export default defineConfig({ plugins: [seo(), audioNotFound()] });
+export default defineConfig({ base: '/GTA-RADIO-OFFLINE/', plugins: [seo(), audioNotFound()] });
