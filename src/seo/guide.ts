@@ -8,7 +8,7 @@
  */
 import { games, type Game, type GameId, type Station } from '../data/stations';
 import songsData from '../data/songs.json';
-import { GAME_SEO, SITE, SITE_NAME, gamePath, stationPath, type Route } from './routes';
+import { GAME_SEO, SITE, SITE_NAME, gamePath, stationPath, sitePath, type Route } from './routes';
 
 interface SongInfo {
   talk?: boolean;
@@ -117,7 +117,7 @@ const breadcrumbs = (items: [string, string][]) => ({
 const otherGames = (current?: GameId): string =>
   `<h2>Radio stations by game</h2><ul class="guide-games">${[...games]
     .reverse()
-    .map((g) => (g.id === current ? `<li><strong>${esc(label(g.id))}</strong></li>` : `<li><a href="${gamePath(g.id)}" data-game="${g.id}">${esc(label(g.id))} radio stations</a> <span>${g.year}</span></li>`))
+    .map((g) => (g.id === current ? `<li><strong>${esc(label(g.id))}</strong></li>` : `<li><a href="${sitePath(gamePath(g.id))}" data-game="${g.id}">${esc(label(g.id))} radio stations</a> <span>${g.year}</span></li>`))
     .join('')}</ul>`;
 
 const HOW =
@@ -191,7 +191,7 @@ function gamePage(g: Game): Page {
   const guide =
     `<p>${esc(g.title)} (${g.year}) is set in ${SETTING[g.id]}. ${allOf(g) ? `All ${n}` : n} of its radio stations play here${allOf(g) ? ' as full recordings, with their DJs, ads and songs' : ''}. ${NOTE[g.id] ?? ''}</p>` +
     `<h2>${esc(L)} station list</h2><ul class="guide-stations">${g.stations
-      .map((s) => `<li><a href="${stationPath(g.id, s.id)}" data-game="${g.id}" data-station="${s.id}">${esc(s.name)}</a> <span>${kind(g, s)}</span></li>`)
+      .map((s) => `<li><a href="${sitePath(stationPath(g.id, s.id))}" data-game="${g.id}" data-station="${s.id}">${esc(s.name)}</a> <span>${kind(g, s)}</span></li>`)
       .join('')}</ul>` +
     HOW +
     otherGames(g.id);
@@ -286,8 +286,8 @@ export function guideHtml(p: Page, r: Route): string {
   const trail: string[] = [];
   if (r.game) {
     // Breadcrumb links show that page's list in the panel (main.ts); without JavaScript they are plain links.
-    trail.push(`<a href="/" data-view="">${SITE_NAME}</a>`);
-    if (r.station) trail.push(`<a href="${gamePath(r.game)}" data-view="${r.game}">${esc(label(r.game))}</a>`);
+    trail.push(`<a href="${sitePath("/")}" data-view="">${SITE_NAME}</a>`);
+    if (r.station) trail.push(`<a href="${sitePath(gamePath(r.game))}" data-view="${r.game}">${esc(label(r.game))}</a>`);
   }
   return `${trail.length ? `<nav class="guide-trail" aria-label="Breadcrumb">${trail.join(' › ')}</nav>` : ''}<h1 id="guide-title">${esc(p.h1)}</h1>${p.guide}`;
 }
