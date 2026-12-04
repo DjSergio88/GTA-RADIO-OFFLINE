@@ -111,7 +111,7 @@ export interface Page {
 
 const breadcrumbs = (items: [string, string][]) => ({
   '@type': 'BreadcrumbList',
-  itemListElement: items.map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: `${SITE}${sitePath(path)}` })),
+  itemListElement: items.map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: `${SITE}${path}` })),
 });
 
 const otherGames = (current?: GameId): string =>
@@ -160,7 +160,7 @@ function home(): Page {
       {
         '@type': 'ItemList',
         name: 'GTA radio stations by game',
-        itemListElement: [...games].reverse().map((g, i) => ({ '@type': 'ListItem', position: i + 1, name: `${label(g.id)} radio stations`, url: `${SITE}${sitePath(gamePath(g.id))}` })),
+        itemListElement: [...games].reverse().map((g, i) => ({ '@type': 'ListItem', position: i + 1, name: `${label(g.id)} radio stations`, url: `${SITE}${gamePath(g.id)}` })),
       },
       {
         '@type': 'FAQPage',
@@ -208,7 +208,7 @@ function gamePage(g: Game): Page {
         '@type': 'ItemList',
         name: `${L} radio stations`,
         numberOfItems: n,
-        itemListElement: g.stations.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s.name, url: `${SITE}${sitePath(stationPath(g.id, s.id))}` })),
+        itemListElement: g.stations.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s.name, url: `${SITE}${stationPath(g.id, s.id)}` })),
       },
     ],
   };
