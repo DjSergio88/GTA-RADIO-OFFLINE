@@ -7,7 +7,10 @@
  */
 import type { GameId } from '../data/stations';
 
-export const SITE = 'https://gtamusic.fun';
+export const BASE_PATH = '/GTA-RADIO-OFFLINE';
+export const SITE = 'https://djsergio88.github.io/GTA-RADIO-OFFLINE';
+/** Prefix a site-local route for GitHub Pages project hosting. */
+export const sitePath = (path: string): string => `${BASE_PATH}${path}`;
 /** The name search results and link previews show for the site. */
 export const SITE_NAME = 'GTA Radio';
 
@@ -34,11 +37,12 @@ export interface Route {
 
 export const gamePath = (g: GameId): string => `/${GAME_SEO[g].slug}-radio-stations/`;
 export const stationPath = (g: GameId, station: string): string => `${gamePath(g)}${station}/`;
-export const pathFor = (r: Route): string => (r.game ? (r.station ? stationPath(r.game, r.station) : gamePath(r.game)) : '/');
+export const pathFor = (r: Route): string => sitePath(r.game ? (r.station ? stationPath(r.game, r.station) : gamePath(r.game)) : '/');
 
 /** The game and station a URL opens on; {} for the home page or an unknown path. */
 export function routeFromPath(path: string): Route {
-  const m = /^\/([a-z0-9-]+)-radio-stations\/(?:([a-z0-9-]+)\/?)?$/.exec(path.replace(/\/?$/, '/'));
+  const localPath = path.startsWith(`${BASE_PATH}/`) ? path.slice(BASE_PATH.length) : path;
+  const m = /^\/([a-z0-9-]+)-radio-stations\/(?:([a-z0-9-]+)\/?)?$/.exec(localPath.replace(/\/?$/, '/'));
   if (!m) return {};
   const game = (Object.keys(GAME_SEO) as GameId[]).find((g) => GAME_SEO[g].slug === m[1]);
   return game ? { game, station: m[2] } : {};
